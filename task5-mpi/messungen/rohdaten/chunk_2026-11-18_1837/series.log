@@ -1,0 +1,51 @@
+Cache test started Wed Nov 18 18:37:47 CET 2026, results in /opt/mpi/results/chunk_2026-11-18_1837
+N=100000000 PROCS=1 2 4 CHUNKS=1000000 16384 2048 RUNS=5 DRY_RUN=0
+mpirun (Open MPI) 5.0.7
+worker1: throttled=0x0  18:37:48 up 34 min,  3 users,  load average: 0.42, 0.19, 0.07 
+warm-up run done: 1 result line
+18:38:06 chunk1000000_n100000000_p1_run1: wall 14.678 s, intern 13.215984 s, valid=yes
+18:38:18 chunk1000000_n100000000_p2_run1: wall 9.822 s, intern 8.222717 s, valid=yes
+18:38:27 chunk1000000_n100000000_p4_run1: wall 7.809 s, intern 5.831567 s, valid=yes
+18:38:41 chunk16384_n100000000_p1_run1: wall 12.685 s, intern 11.171593 s, valid=yes
+18:38:51 chunk16384_n100000000_p2_run1: wall 9.223 s, intern 7.591960 s, valid=yes
+18:39:00 chunk16384_n100000000_p4_run1: wall 7.748 s, intern 5.788209 s, valid=yes
+18:39:16 chunk2048_n100000000_p1_run1: wall 14.128 s, intern 12.634023 s, valid=yes
+18:39:25 chunk2048_n100000000_p2_run1: wall 8.047 s, intern 6.440000 s, valid=yes
+18:39:33 chunk2048_n100000000_p4_run1: wall 5.888 s, intern 3.902862 s, valid=yes
+18:39:49 chunk1000000_n100000000_p1_run2: wall 14.659 s, intern 13.187300 s, valid=yes
+18:40:00 chunk1000000_n100000000_p2_run2: wall 9.847 s, intern 8.238895 s, valid=yes
+18:40:09 chunk1000000_n100000000_p4_run2: wall 7.856 s, intern 5.883479 s, valid=yes
+18:40:23 chunk16384_n100000000_p1_run2: wall 13.040 s, intern 11.450226 s, valid=yes
+18:40:34 chunk16384_n100000000_p2_run2: wall 9.249 s, intern 7.655588 s, valid=yes
+18:40:43 chunk16384_n100000000_p4_run2: wall 7.789 s, intern 5.788184 s, valid=yes
+18:40:59 chunk2048_n100000000_p1_run2: wall 14.084 s, intern 12.594693 s, valid=yes
+18:41:08 chunk2048_n100000000_p2_run2: wall 8.023 s, intern 6.415057 s, valid=yes
+18:41:15 chunk2048_n100000000_p4_run2: wall 5.936 s, intern 3.956615 s, valid=yes
+18:41:31 chunk1000000_n100000000_p1_run3: wall 14.653 s, intern 13.139975 s, valid=yes
+18:41:43 chunk1000000_n100000000_p2_run3: wall 9.878 s, intern 8.238261 s, valid=yes
+18:41:52 chunk1000000_n100000000_p4_run3: wall 7.578 s, intern 5.553464 s, valid=yes
+18:42:06 chunk16384_n100000000_p1_run3: wall 12.669 s, intern 11.170449 s, valid=yes
+18:42:16 chunk16384_n100000000_p2_run3: wall 9.179 s, intern 7.587251 s, valid=yes
+18:42:25 chunk16384_n100000000_p4_run3: wall 7.778 s, intern 5.800154 s, valid=yes
+18:42:41 chunk2048_n100000000_p1_run3: wall 14.158 s, intern 12.634206 s, valid=yes
+18:42:50 chunk2048_n100000000_p2_run3: wall 7.987 s, intern 6.423483 s, valid=yes
+18:42:57 chunk2048_n100000000_p4_run3: wall 5.876 s, intern 3.941975 s, valid=yes
+18:43:13 chunk1000000_n100000000_p1_run4: wall 14.672 s, intern 13.141814 s, valid=yes
+18:43:24 chunk1000000_n100000000_p2_run4: wall 9.782 s, intern 8.224403 s, valid=yes
+18:43:33 chunk1000000_n100000000_p4_run4: wall 7.826 s, intern 5.823712 s, valid=yes
+18:43:47 chunk16384_n100000000_p1_run4: wall 12.694 s, intern 11.207815 s, valid=yes
+18:43:58 chunk16384_n100000000_p2_run4: wall 9.121 s, intern 7.516775 s, valid=yes
+18:44:07 chunk16384_n100000000_p4_run4: wall 7.762 s, intern 5.804265 s, valid=yes
+18:44:22 chunk2048_n100000000_p1_run4: wall 14.107 s, intern 12.613783 s, valid=yes
+18:44:32 chunk2048_n100000000_p2_run4: wall 8.021 s, intern 6.398079 s, valid=yes
+18:44:39 chunk2048_n100000000_p4_run4: wall 5.964 s, intern 3.983730 s, valid=yes
+18:44:55 chunk1000000_n100000000_p1_run5: wall 14.576 s, intern 13.124102 s, valid=yes
+18:45:06 chunk1000000_n100000000_p2_run5: wall 9.780 s, intern 8.215262 s, valid=yes
+18:45:15 chunk1000000_n100000000_p4_run5: wall 7.583 s, intern 5.582282 s, valid=yes
+18:45:29 chunk16384_n100000000_p1_run5: wall 12.610 s, intern 11.157881 s, valid=yes
+18:45:39 chunk16384_n100000000_p2_run5: wall 9.158 s, intern 7.557732 s, valid=yes
+18:45:48 chunk16384_n100000000_p4_run5: wall 7.777 s, intern 5.807498 s, valid=yes
+18:46:03 chunk2048_n100000000_p1_run5: wall 14.138 s, intern 12.631330 s, valid=yes
+18:46:13 chunk2048_n100000000_p2_run5: wall 8.049 s, intern 6.432515 s, valid=yes
+18:46:20 chunk2048_n100000000_p4_run5: wall 5.992 s, intern 3.987358 s, valid=yes
+Cache test finished Wed Nov 18 18:46:20 CET 2026: 45 runs, 0 not valid

@@ -1,0 +1,15 @@
+Cache test started Wed Nov 18 18:36:24 CET 2026, results in /opt/mpi/results/chunk_test_2026-11-18_183624
+N=10000000 PROCS=1 2 4 CHUNKS=1000000 16384 2048 RUNS=1 DRY_RUN=0
+mpirun (Open MPI) 5.0.7
+worker1: throttled=0x0  18:36:24 up 32 min,  3 users,  load average: 0.00, 0.00, 0.00 
+warm-up run done: 1 result line
+18:36:32 chunk1000000_n10000000_p1_run1: wall 2.863 s, intern 1.410827 s, valid=yes
+18:36:36 chunk1000000_n10000000_p2_run1: wall 2.610 s, intern 0.932389 s, valid=yes
+18:36:40 chunk1000000_n10000000_p4_run1: wall 2.681 s, intern 0.728574 s, valid=yes
+18:36:44 chunk16384_n10000000_p1_run1: wall 2.593 s, intern 1.122837 s, valid=yes
+18:36:47 chunk16384_n10000000_p2_run1: wall 2.367 s, intern 0.764917 s, valid=yes
+18:36:51 chunk16384_n10000000_p4_run1: wall 2.504 s, intern 0.594167 s, valid=yes
+18:36:55 chunk2048_n10000000_p1_run1: wall 2.747 s, intern 1.264600 s, valid=yes
+18:36:58 chunk2048_n10000000_p2_run1: wall 2.215 s, intern 0.647490 s, valid=yes
+18:37:02 chunk2048_n10000000_p4_run1: wall 2.401 s, intern 0.397558 s, valid=yes
+Cache test finished Wed Nov 18 18:37:02 CET 2026: 9 runs, 0 not valid

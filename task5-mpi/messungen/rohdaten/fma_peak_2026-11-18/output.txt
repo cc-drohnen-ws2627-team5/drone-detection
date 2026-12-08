@@ -1,0 +1,38 @@
+Microbenchmark for Rpeak (code/fma_peak.c), worker1 (Raspberry Pi 3 Model B Rev 1.2), 2026-11-18, about 19:55
+Built on the master: gcc (Debian 14.2.0-19) 14.2.0
+  gcc -O2 -mcpu=cortex-a53 -fno-tree-vectorize -Wall -o fma_peak fma_peak.c
+  md5 fma_peak.c 0f1448be6df0c723d196109107a81995, md5 fma_peak a9a8a177d8e2bcf2b6f0c750df12634b (same on master and worker1)
+Machine code (objdump -d, loops in main): vector loop 27 instructions, 24 x "fmla vN.2d, vN.2d, vN.2d";
+  scalar loop 39 instructions, 24 x "fmadd dN, dN, dN, dN"
+Conditions: measured on worker1 only; all nine nodes were switched on, worker2 to worker8 idle (noticed only after the test with ping); desktop on (default), fan off, 100,000,000 iterations per variant
+Command on worker1 (single core pinned to core 1, clock read 1 s after the start):
+  taskset -c 1 ./fma_peak & sleep 1; vcgencmd measure_clock arm; wait
+All four cores at the same time:
+  for c in 0 1 2 3; do taskset -c $c ./fma_peak > /tmp/fma_$c.txt & done; sleep 1; vcgencmd measure_clock arm; wait
+
+before: throttled=0x0 temp=40.8'C
+--- 1 core, run 1
+  clock during the run: frequency(48)=1200126000
+vector FMLA (2 doubles): 2.013 s, 4.770 GFLOPS, 3.97 operations per cycle at 1.20 GHz, checksum 156.004800
+scalar FMADD (1 double): 1.928 s, 2.489 GFLOPS, 2.07 operations per cycle at 1.20 GHz, checksum 78.002400
+--- 1 core, run 2
+  clock during the run: frequency(48)=1200000000
+vector FMLA (2 doubles): 2.013 s, 4.769 GFLOPS, 3.97 operations per cycle at 1.20 GHz, checksum 156.004800
+scalar FMADD (1 double): 1.929 s, 2.489 GFLOPS, 2.07 operations per cycle at 1.20 GHz, checksum 78.002400
+--- 1 core, run 3
+  clock during the run: frequency(48)=1200000000
+vector FMLA (2 doubles): 2.013 s, 4.769 GFLOPS, 3.97 operations per cycle at 1.20 GHz, checksum 156.004800
+scalar FMADD (1 double): 1.929 s, 2.489 GFLOPS, 2.07 operations per cycle at 1.20 GHz, checksum 78.002400
+--- 4 cores at the same time (output of core 0, 1, 2, 3)
+  clock during the run: frequency(48)=1200000000
+vector FMLA (2 doubles): 2.015 s, 4.763 GFLOPS, 3.97 operations per cycle at 1.20 GHz, checksum 156.004800
+scalar FMADD (1 double): 1.929 s, 2.488 GFLOPS, 2.07 operations per cycle at 1.20 GHz, checksum 78.002400
+vector FMLA (2 doubles): 2.015 s, 4.764 GFLOPS, 3.97 operations per cycle at 1.20 GHz, checksum 156.004800
+scalar FMADD (1 double): 1.929 s, 2.489 GFLOPS, 2.07 operations per cycle at 1.20 GHz, checksum 78.002400
+vector FMLA (2 doubles): 2.016 s, 4.763 GFLOPS, 3.97 operations per cycle at 1.20 GHz, checksum 156.004800
+scalar FMADD (1 double): 1.930 s, 2.488 GFLOPS, 2.07 operations per cycle at 1.20 GHz, checksum 78.002400
+vector FMLA (2 doubles): 2.015 s, 4.764 GFLOPS, 3.97 operations per cycle at 1.20 GHz, checksum 156.004800
+scalar FMADD (1 double): 1.928 s, 2.490 GFLOPS, 2.07 operations per cycle at 1.20 GHz, checksum 78.002400
+after: throttled=0x0 temp=48.3'C
+
+Sum of the four cores (vector): 4.763 + 4.764 + 4.763 + 4.764 = 19.054 GFLOPS (Rpeak 19.2 GFLOPS: 99.2 %)
