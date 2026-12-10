@@ -1,7 +1,6 @@
-
 global:
   scrape_interval: 15s
-  
+
 rule_files:
   - 'alerts.yml'
 
@@ -19,11 +18,18 @@ scrape_configs:
           - 'worker7.local:9100'
           - 'worker8.local:9100'
 
-          
+  # Task 3 - Backend Monitoring
+  - job_name: 'drone-backend'
+    scheme: http
+    metrics_path: /metrics
+    static_configs:
+      - targets: ['localhost:8000']
+    authorization:
+      type: Bearer
+      credentials_file: '/etc/prometheus/secrets/backend_api_token'
+
 remote_write:
   - url: "https://prometheus-prod-65-prod-eu-west-2.grafana.net/api/prom/push"
     basic_auth:
       username: "3739672"
       password_file: "/etc/prometheus/grafana_cloud_token"
-  
-  
